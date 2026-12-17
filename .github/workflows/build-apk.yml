@@ -20,9 +20,9 @@ jobs:
       - name: Extraer proyecto
         run: unzip TikTokRecargaDemo-proyecto-android.zip
 
-            - name: Corregir compatibilidad Java y Kotlin
+      - name: Corregir compatibilidad Java y Kotlin
         run: |
-          python3 - <<'PY'
+          python3 <<'PY'
           from pathlib import Path
 
           root = Path("TikTokRecargaDemo")
@@ -35,8 +35,9 @@ jobs:
                   s = s.replace("'1.8'", "'17'")
                   p.write_text(s)
 
-          print("Configuración Java 17 aplicada")
+          print("Configuracion Java 17 aplicada")
           PY
+
       - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
