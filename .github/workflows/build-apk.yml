@@ -20,13 +20,23 @@ jobs:
       - name: Extraer proyecto
         run: unzip TikTokRecargaDemo-proyecto-android.zip
 
-      - name: Corregir compatibilidad Java y Kotlin
+            - name: Corregir compatibilidad Java y Kotlin
         run: |
-          find TikTokRecargaDemo -type f \( -name "*.gradle" -o -name "*.gradle.kts" \) -exec sed -i \
-            -e 's/VERSION_1_8/VERSION_17/g' \
-            -e 's/jvmTarget = "1.8"/jvmTarget = "17"/g' \
-            -e "s/jvmTarget = '1.8'/jvmTarget = '17'/g" {} +
+          python3 - <<'PY'
+          from pathlib import Path
 
+          root = Path("TikTokRecargaDemo")
+
+          for p in root.rglob("*"):
+              if p.is_file() and p.suffix in (".gradle", ".kts"):
+                  s = p.read_text()
+                  s = s.replace("VERSION_1_8", "VERSION_17")
+                  s = s.replace('"1.8"', '"17"')
+                  s = s.replace("'1.8'", "'17'")
+                  p.write_text(s)
+
+          print("Configuración Java 17 aplicada")
+          PY
       - name: Preparar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
